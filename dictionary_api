@@ -1,0 +1,29 @@
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
+language = input("Language: ")
+word = input("Word: ")
+
+dictionary_api = "https://freedictionaryapi.com/api/v1/entries/{language}"
+
+url = dictionary_api + word
+
+response = urlopen(url).read().decode()
+parsed_data = json.loads(response)
+
+senses = parsed_data["entries"][0]["senses"]
+
+try:
+    response = urlopen(url)
+    data = response.read().decode()
+    parsed_data = json.loads(data)
+
+    senses = parsed_data["entries"][0]["senses"]
+
+except https:
+    print("Word not found.")
+
+for sense in senses:
+    print(sense["definition"])
+    print()
